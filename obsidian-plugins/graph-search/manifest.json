@@ -1,0 +1,9 @@
+{
+  "id": "graph-search",
+  "name": "Graph Search",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Pull-based semantic chunk search with Obsidian link, backlink, and tag graph expansion (local Ollama/OpenAI-compatible embeddings + offline fallback).",
+  "author": "Zain Ahmad",
+  "isDesktopOnly": true
+}

@@ -1,0 +1,40 @@
+# Recommended Obsidian community plugins for a low-cognitive-load research vault.
+# Used by `radar setup` and `radar plugins install`.
+# Custom local plugins under `obsidian-plugins/*/` (including `stage-flow` and `graph-search`)
+# are auto-discovered automatically.
+
+community_plugins:
+  - id: "copilot"
+    name: "Copilot"
+    enabled_by_default: true
+    reason: "Agentic AI chat scoped to your curated Room 2 Library and vault notes."
+
+  - id: "star-notebooklm"
+    name: "Star NotebookLM"
+    enabled_by_default: true
+    reason: "Direct NotebookLM <-> Obsidian bridge for Stage 2 deep dives and Audio Overviews."
+
+  - id: "sidebar-highlights"
+    name: "Sidebar Highlights"
+    enabled_by_default: true
+    reason: "View and jump to your note highlights in the sidebar during weekly study sessions."
+
+  - id: "pdf-plus"
+    name: "PDF++"
+    enabled_by_default: true
+    reason: "Deep-link highlights and block quotes from downloaded Stage 2 PDFs directly into study notes."
+
+  - id: "special-callouts"
+    name: "Special Callouts"
+    enabled_by_default: true
+    reason: "Renders Room 1 Radar cards as responsive multi-column grids and peel-open abstract callouts."
+
+  - id: "omnisearch"
+    name: "Omnisearch"
+    enabled_by_default: false
+    reason: "Fast fuzzy full-text search across your growing Room 2 Library."
+
+  - id: "dataview"
+    name: "Dataview"
+    enabled_by_default: false
+    reason: "Optional queryable dashboards (Obsidian Bases already covers basic Stage/Status tables natively)."

@@ -1,0 +1,107 @@
+# Personal research topics, preferred venues, and daily cognitive-load limits.
+# You can edit this file directly or use `radar topics add / remove / list`.
+
+radar:
+  # Hard cap on daily Room 1 picks (quality over volume; quiet days show fewer)
+  max_daily_picks: 5
+  # Default lookback window in days when fetching new papers
+  lookback_days: 7
+  # LLM curation backend: "agy" (uses Antigravity CLI / Pro plan), "gemini" (GEMINI_API_KEY), or "none" (deterministic only)
+  curator_provider: "agy"
+  # Model used when curator_provider is "gemini"
+  gemini_model: "gemini-2.5-flash"
+
+recommender:
+  # Embedding backend: "local" (offline TF-IDF vectors, zero API key) or "gemini" (GEMINI_API_KEY)
+  embedding_provider: "local"
+  # Gemini embedding model when embedding_provider is "gemini"
+  gemini_embedding_model: "text-embedding-004"
+  # Exponential recency decay half-life in days for Recent Momentum affinity
+  recency_half_life_days: 21.0
+  # Penalty strength for papers similar to previously dropped papers (anti-hype filter)
+  drop_penalty_weight: 0.35
+
+# Global exclusion terms to filter out low-signal / off-topic noise
+global_exclude:
+  - "erratum"
+  - "corrigendum"
+  - "retraction"
+  - "editorial"
+
+# Cross-disciplinary themes you especially love spotting bridges across
+cross_disciplinary_interests:
+  - "AI models inspired by human cognition, memory, or learning"
+  - "Physics-informed machine learning and complex systems"
+  - "AI tools for education, scaffolding, and human learning"
+
+topics:
+  ai:
+    name: "Artificial Intelligence & ML"
+    enabled: true
+    queries:
+      - "reasoning language models"
+      - "mechanistic interpretability"
+      - "continual learning memory"
+      - "agentic systems planning"
+    arxiv_categories:
+      - "cs.AI"
+      - "cs.LG"
+      - "cs.CL"
+    preferred_venues:
+      - "NeurIPS"
+      - "ICLR"
+      - "ICML"
+      - "Nature"
+      - "Science"
+      - "ACL"
+      - "TMLR"
+
+  psychology:
+    name: "Cognitive Psychology & Neuroscience"
+    enabled: true
+    queries:
+      - "working memory cognitive load"
+      - "human decision making metacognition"
+      - "memory consolidation learning"
+    arxiv_categories:
+      - "q-bio.NC"
+    preferred_venues:
+      - "Psychological Science"
+      - "Trends in Cognitive Sciences"
+      - "Nature Human Behaviour"
+      - "Psychological Review"
+      - "Cognition"
+      - "Journal of Experimental Psychology"
+
+  learning_sciences:
+    name: "Learning Sciences & Education"
+    enabled: true
+    queries:
+      - "cognitive load theory instructional design"
+      - "metacognition self-regulated learning"
+      - "intelligent tutoring scaffolding"
+    arxiv_categories: []
+    preferred_venues:
+      - "Journal of the Learning Sciences"
+      - "Educational Psychology Review"
+      - "Learning and Instruction"
+      - "Computers & Education"
+      - "Review of Educational Research"
+
+  physics:
+    name: "Physics & Complex Systems"
+    enabled: true
+    queries:
+      - "statistical mechanics complex systems"
+      - "emergent phenomena information theory"
+      - "quantum foundations"
+    arxiv_categories:
+      - "physics.soc-ph"
+      - "cond-mat.dis-nn"
+      - "quant-ph"
+    preferred_venues:
+      - "Physical Review Letters"
+      - "Nature Physics"
+      - "Reviews of Modern Physics"
+      - "PRX"
+      - "PNAS"

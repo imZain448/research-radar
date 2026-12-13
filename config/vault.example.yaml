@@ -1,0 +1,52 @@
+# Copy this file to `config/vault.yaml` (or point `RESEARCH_RADAR_VAULT_CONFIG` anywhere outside the repo).
+# `config/vault.yaml` is gitignored so personal paths never enter the codebase.
+
+vault_path: "/path/to/your/obsidian-vault"
+
+# Runtime data storage — strictly separated from the codebase.
+# Relative paths resolve against `vault_path`; absolute paths are used as-is.
+storage:
+  # Hidden data folder inside your Obsidian vault for SQLite DB, cached PDFs, and misc state.
+  data_dir: ".data/research-radar"
+  # Optional explicit SQLite DB path (defaults to `<data_dir>/radar.db`).
+  db_path: null
+  # Optional explicit PDF cache directory (defaults to `folders.pdfs` inside the vault so PDF++ can open them).
+  pdf_cache_dir: null
+  # Optional separate path for the embeddings/recommender index (e.g., outside your synced vault:
+  # "~/.local/share/research-radar/index.db"). If null, defaults to `<data_dir>/index.db`.
+  index_path: null
+
+# Folder paths relative to `vault_path`
+folders:
+  # Room 1: Ephemeral daily radar notes (auto-expired, excluded from evergreen graph)
+  radar: "Research/Radar"
+  # Room 2 - Stage 1: Papers promoted from Radar for a 5-min skim (can be dropped cleanly)
+  skim: "Research/Skim"
+  # Room 2 - Stage 2 & 3: Papers that graduated to Deep Study or Build/Core
+  library: "Research/Library"
+  # Downloaded open-access PDFs (non-hidden folder so Obsidian & PDF++ open them natively via wikilinks)
+  pdfs: "Research/PDFs"
+  # Archived expired radar notes and stale/dropped items
+  archive: "Research/Archive"
+
+# Existing folders in your vault to index for personal interest affinity & cross-links.
+# Leave empty [] to rely only on `topics.yaml` and promoted Room 2 notes.
+interest_source_folders: []
+
+# Frontmatter property names used when reading/writing paper notes.
+# Keeping these configurable lets any Obsidian plugin or vault convention match cleanly.
+frontmatter:
+  status_field: "research_status"
+  statuses:
+    skim: "skim"
+    deep: "deep"
+    build: "build"
+    dropped: "dropped"
+  stage_field: "research_stage"
+  paper_id_field: "paper_id"
+  topics_field: "topics"
+
+# Cognitive-load guardrails (automatic cleanup so queues never become guilt backlogs)
+retention:
+  radar_expire_days: 7
+  skim_stale_days: 28

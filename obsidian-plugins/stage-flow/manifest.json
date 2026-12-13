@@ -1,0 +1,9 @@
+{
+  "id": "stage-flow",
+  "name": "Stage Flow",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "One-click frontmatter stage transitions, optional stage-based folder moves, and configurable CLI hooks for any vault workflow.",
+  "author": "Zain Ahmad",
+  "isDesktopOnly": true
+}
