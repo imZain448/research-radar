@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 330" width="920" height="330" role="img" aria-label="Graph Search Hybrid RRF and Multi-Hop Obsidian Link Exploration Animation">
+  <defs>
+    <linearGradient id="gs-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <filter id="gs-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .t-head { font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #f8fafc; }
+      .t-sub { font: 500 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #94a3b8; }
+      .t-lbl { font: 600 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #e2e8f0; }
+      .t-mono { font: 700 9.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #93c5fd; }
+      .t-body { font: 500 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #cbd5e1; }
+      .edge-q { stroke: #38bdf8; stroke-width: 1.8; stroke-opacity: 0.45; }
+      .edge-l { stroke: #e2e8f0; stroke-width: 1.6; stroke-opacity: 0.55; }
+      .edge-t { stroke: #c084fc; stroke-width: 1.5; stroke-dasharray: 4 3; stroke-opacity: 0.7; }
+      .ring { fill: none; stroke: #334155; stroke-dasharray: 3 5; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect width="920" height="330" rx="16" fill="url(#gs-bg)"/>
+  <text x="24" y="32" class="t-head">Graph Search Plugin — Hybrid RRF (Dense + BM25) &amp; Multi-Hop Obsidian Links</text>
+  <text x="24" y="50" class="t-sub">Pull-based modal, full split tab, and interactive D3 graph (zoom, pan, drag, rotate, link depth 1–3)</text>
+
+  <!-- Left Pane: Interactive D3 Graph Illustration -->
+  <rect x="24" y="66" width="465" height="242" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.4"/>
+
+  <!-- Concentric Hop Rings -->
+  <circle cx="255" cy="188" r="64" class="ring"/>
+  <circle cx="255" cy="188" r="108" class="ring"/>
+
+  <!-- Edges -->
+  <!-- Query -> Semantic Matches -->
+  <line x1="255" y1="188" x2="198" y2="152" class="edge-q"/>
+  <line x1="255" y1="188" x2="316" y2="158" class="edge-q"/>
+  <line x1="255" y1="188" x2="255" y2="252" class="edge-q"/>
+
+  <!-- Hop 1 & Hop 2 Obsidian Links -->
+  <line x1="198" y1="152" x2="112" y2="122" class="edge-l"/>
+  <line x1="112" y1="122" x2="72" y2="195" class="edge-l"/>
+  <line x1="316" y1="158" x2="395" y2="125" class="edge-l"/>
+  <line x1="395" y1="125" x2="432" y2="205" class="edge-l"/>
+
+  <!-- Rare Tag Edge -->
+  <line x1="198" y1="152" x2="155" y2="258" class="edge-t"/>
+  <text x="148" y="212" class="t-mono" fill="#d8b4fe">#scaffolding</text>
+
+  <!-- Animated Traversal Pulses along Graph Edges -->
+  <circle r="3.5" fill="#38bdf8" filter="url(#gs-glow)">
+    <animateMotion dur="2s" repeatCount="indefinite" path="M 255 188 L 198 152"/>
+  </circle>
+  <circle r="3.5" fill="#38bdf8" filter="url(#gs-glow)">
+    <animateMotion dur="2.3s" repeatCount="indefinite" path="M 255 188 L 316 158"/>
+  </circle>
+  <circle r="3" fill="#f8fafc" filter="url(#gs-glow)">
+    <animateMotion dur="2.8s" repeatCount="indefinite" path="M 198 152 L 112 122 L 72 195"/>
+  </circle>
+  <circle r="3" fill="#c084fc" filter="url(#gs-glow)">
+    <animateMotion dur="2.6s" repeatCount="indefinite" path="M 198 152 L 155 258"/>
+  </circle>
+
+  <!-- Central Query Node (Pulsing) -->
+  <circle cx="255" cy="188" r="24" fill="#38bdf8" opacity="0.18">
+    <animate attributeName="r" values="20;30;20" dur="2.6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.28;0.05;0.28" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="255" cy="188" r="18" fill="#0284c7" stroke="#f8fafc" stroke-width="2"/>
+  <text x="255" y="191" text-anchor="middle" class="t-mono" fill="#ffffff">QUERY</text>
+
+  <!-- Inner Ring: Direct Semantic + BM25 RRF Matches -->
+  <g>
+    <circle cx="198" cy="152" r="13" fill="#6366f1" stroke="#f8fafc" stroke-width="2.2"/>
+    <text x="198" y="133" text-anchor="middle" class="t-lbl">Working Memory</text>
+  </g>
+  <g>
+    <circle cx="316" cy="158" r="12" fill="#6366f1" stroke="#cbd5e1" stroke-width="1.6"/>
+    <text x="316" y="140" text-anchor="middle" class="t-lbl">Cognitive Load</text>
+  </g>
+  <g>
+    <circle cx="255" cy="252" r="11" fill="#6366f1" stroke="#cbd5e1" stroke-width="1.6"/>
+    <text x="255" y="275" text-anchor="middle" class="t-lbl">Context Bottlenecks</text>
+  </g>
+
+  <!-- Outer Rings: Hop 1 & Hop 2 Link / Tag Neighbors -->
+  <circle cx="112" cy="122" r="9.5" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="112" y="106" text-anchor="middle" class="t-sub">Active Inference (hop 1)</text>
+
+  <circle cx="72" cy="195" r="7.5" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="2 2"/>
+  <text x="72" y="216" text-anchor="middle" class="t-sub">Free Energy (hop 2)</text>
+
+  <circle cx="395" cy="125" r="9.5" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="395" y="109" text-anchor="middle" class="t-sub">Spaced Rep (hop 1)</text>
+
+  <circle cx="432" cy="205" r="7.5" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="2 2"/>
+  <text x="432" y="226" text-anchor="middle" class="t-sub">Memory Replay (hop 2)</text>
+
+  <circle cx="155" cy="258" r="9" fill="#0f172a" stroke="#c084fc" stroke-width="2"/>
+  <text x="155" y="280" text-anchor="middle" class="t-sub">Worked Examples</text>
+
+  <!-- Right Pane: Highlighted Markdown Preview Card -->
+  <rect x="506" y="66" width="390" height="242" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.4"/>
+  <rect x="506" y="66" width="390" height="38" rx="12" fill="#1e293b"/>
+  <text x="522" y="89" class="t-lbl">Working Memory › Bottlenecks</text>
+  <rect x="752" y="74" width="130" height="22" rx="6" fill="#4f46e5"/>
+  <text x="772" y="89" class="t-mono" fill="#ffffff">Open in Editor ↗</text>
+
+  <!-- RRF Provenance Badges -->
+  <rect x="522" y="116" width="132" height="20" rx="10" fill="#1e1b4b" stroke="#818cf8" stroke-width="1"/>
+  <text x="532" y="129" class="t-mono">🎯 sem #2 · bm25 #1</text>
+  <rect x="664" y="116" width="106" height="20" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="676" y="129" class="t-mono">Link Depth: 2</text>
+
+  <!-- Highlighted Heading -->
+  <rect x="522" y="148" width="3" height="20" fill="#818cf8"/>
+  <rect x="525" y="148" width="350" height="20" fill="#1e293b" rx="3"/>
+  <text x="534" y="162" class="t-lbl">## Working Memory Bottlenecks</text>
+
+  <!-- Preview Text with Pulsing Highlighted Snippet -->
+  <text x="522" y="189" class="t-body">When extraneous instructional complexity exceeds</text>
+  <rect x="520" y="196" width="198" height="17" rx="3" fill="#facc15" opacity="0.28">
+    <animate attributeName="opacity" values="0.22;0.42;0.22" dur="2.4s" repeatCount="indefinite"/>
+  </rect>
+  <text x="522" y="209" class="t-body">working memory capacity, transfer performance drops</text>
+  <text x="522" y="229" class="t-body">sharply—mirroring attention degradation in long-context</text>
+  <text x="522" y="249" class="t-body">reasoning models without explicit scaffolding.</text>
+
+  <text x="522" y="282" class="t-mono" fill="#94a3b8">🔗 Linked: [[Active Inference]] · 🏷️ #scaffolding</text>
+</svg>

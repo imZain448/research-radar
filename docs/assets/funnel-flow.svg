@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="920" height="340" role="img" aria-label="Research Radar Progressive-Depth Funnel Animation">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .title { font: 700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #f8fafc; }
+      .sub { font: 500 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #94a3b8; }
+      .card-title { font: 700 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #f8fafc; }
+      .card-meta { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #cbd5e1; }
+      .badge { font: 700 9.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #e2e8f0; }
+      .pipe { fill: none; stroke: #334155; stroke-width: 2.2; stroke-linecap: round; }
+      .pipe-flow { fill: none; stroke: url(#accent); stroke-width: 2.2; stroke-dasharray: 7 9; stroke-linecap: round; }
+      .pipe-feedback { fill: none; stroke: #f59e0b; stroke-width: 1.8; stroke-dasharray: 5 7; opacity: 0.75; }
+      .pipe-drop { fill: none; stroke: #fb7185; stroke-width: 1.8; stroke-dasharray: 4 6; opacity: 0.75; }
+      .box { fill: #1e293b; stroke: #334155; stroke-width: 1.4; rx: 12; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="920" height="340" rx="16" fill="url(#bg)"/>
+  <text x="26" y="34" class="title">Research Radar — Progressive-Depth Funnel &amp; Closed Feedback Loop</text>
+  <text x="26" y="52" class="sub">High volume outside · 5–10 min/day in Room 1 · 2–3 hrs/week in Room 2 · PDFs enter only at Stage 2</text>
+
+  <!-- Connecting Paths -->
+  <!-- Sources -> Radar -->
+  <path id="p1" d="M 162 145 L 222 145" class="pipe"/>
+  <path d="M 162 145 L 222 145" class="pipe-flow">
+    <animate attributeName="stroke-dashoffset" from="32" to="0" dur="1.4s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Radar -> Skim -->
+  <path id="p2" d="M 382 145 L 442 145" class="pipe"/>
+  <path d="M 382 145 L 442 145" class="pipe-flow">
+    <animate attributeName="stroke-dashoffset" from="32" to="0" dur="1.8s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Skim -> Deep/Build -->
+  <path id="p3" d="M 602 145 L 662 145" class="pipe"/>
+  <path d="M 602 145 L 662 145" class="pipe-flow">
+    <animate attributeName="stroke-dashoffset" from="32" to="0" dur="2.2s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Skim -> Dropped (Anti-Hype) -->
+  <path id="p-drop" d="M 522 200 L 522 252" class="pipe-drop">
+    <animate attributeName="stroke-dashoffset" from="20" to="0" dur="2s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Feedback Loop: Deep/Build + Dropped -> Recommender (Sources/Ranker) -->
+  <path id="p-fb" d="M 780 200 L 780 296 L 94 296 L 94 205" class="pipe-feedback">
+    <animate attributeName="stroke-dashoffset" from="0" to="24" dur="2.4s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 435 280 L 94 280" class="pipe-drop" opacity="0.45">
+    <animate attributeName="stroke-dashoffset" from="0" to="20" dur="2.4s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Stage Cards -->
+  <!-- Card 0: Sources + Recommender -->
+  <g transform="translate(26, 90)">
+    <rect width="136" height="110" class="box" stroke="#38bdf8"/>
+    <rect x="12" y="12" width="76" height="18" rx="9" fill="#0c4a6e"/>
+    <text x="20" y="24" class="badge">INGEST</text>
+    <text x="12" y="48" class="card-title">Sources &amp; Rank</text>
+    <text x="12" y="66" class="card-meta">OpenAlex · arXiv</text>
+    <text x="12" y="81" class="card-meta">Core + Momentum</text>
+    <text x="12" y="96" class="card-meta">~150 → Top 18</text>
+  </g>
+
+  <!-- Card 1: Room 1 Daily Radar -->
+  <g transform="translate(222, 90)">
+    <rect width="160" height="110" class="box" stroke="#818cf8"/>
+    <rect x="12" y="12" width="94" height="18" rx="9" fill="#312e81"/>
+    <text x="20" y="24" class="badge">ROOM 1 · 5m/d</text>
+    <text x="12" y="48" class="card-title">Daily Radar</text>
+    <text x="12" y="66" class="card-meta">3–5 curated picks</text>
+    <text x="12" y="81" class="card-meta">Peel-open abstract</text>
+    <text x="12" y="96" class="card-meta">Auto-expires in 7d</text>
+  </g>
+
+  <!-- Card 2: Stage 1 Skim Queue -->
+  <g transform="translate(442, 90)">
+    <rect width="160" height="110" class="box" stroke="#a855f7"/>
+    <rect x="12" y="12" width="102" height="18" rx="9" fill="#4c1d95"/>
+    <text x="20" y="24" class="badge">STAGE 1 · SKIM</text>
+    <text x="12" y="48" class="card-title">5-Min Skim Queue</text>
+    <text x="12" y="66" class="card-meta">Just-in-time brief</text>
+    <text x="12" y="81" class="card-meta">Zero PDFs in vault</text>
+    <text x="12" y="96" class="card-meta">2–3 hrs/week triage</text>
+  </g>
+
+  <!-- Card 3: Stage 2/3 Deep & Build -->
+  <g transform="translate(662, 90)">
+    <rect width="232" height="110" class="box" stroke="#34d399"/>
+    <rect x="12" y="12" width="132" height="18" rx="9" fill="#064e3b"/>
+    <text x="20" y="24" class="badge">STAGE 2 &amp; 3 · LIBRARY</text>
+    <text x="12" y="48" class="card-title">Deep Study &amp; Build</text>
+    <text x="12" y="66" class="card-meta">PDF moves to Research/PDFs/ (PDF++)</text>
+    <text x="12" y="81" class="card-meta">Copilot + Graph Search + NotebookLM</text>
+    <text x="12" y="96" class="card-meta">Weight: Deep 2× · Build 3× anchor</text>
+  </g>
+
+  <!-- Dropped / Anti-Hype Box -->
+  <g transform="translate(435, 252)">
+    <rect width="174" height="40" rx="10" fill="#2d1424" stroke="#fb7185" stroke-width="1.3"/>
+    <text x="14" y="18" class="badge" fill="#fda4af">DROPPED (ANTI-HYPE)</text>
+    <text x="14" y="32" class="card-meta">Archived + penalizes similar slop</text>
+  </g>
+
+  <!-- Feedback Label -->
+  <rect x="180" y="284" width="235" height="22" rx="11" fill="#1e293b" stroke="#f59e0b" stroke-width="1"/>
+  <text x="193" y="299" class="badge" fill="#fcd34d">Affinity Loop (Core + Recency + Drops)</text>
+
+  <!-- Animated Glowing Paper Pulses -->
+  <circle r="4.5" fill="#38bdf8" filter="url(#glow)">
+    <animateMotion dur="2.2s" repeatCount="indefinite" path="M 162 145 L 222 145"/>
+  </circle>
+  <circle r="4.5" fill="#818cf8" filter="url(#glow)">
+    <animateMotion dur="2.8s" repeatCount="indefinite" path="M 382 145 L 442 145"/>
+  </circle>
+  <circle r="4.5" fill="#34d399" filter="url(#glow)">
+    <animateMotion dur="3.4s" repeatCount="indefinite" path="M 602 145 L 662 145"/>
+  </circle>
+  <circle r="3.5" fill="#fb7185" filter="url(#glow)">
+    <animateMotion dur="2.6s" repeatCount="indefinite" path="M 522 200 L 522 252"/>
+  </circle>
+  <circle r="4" fill="#fbbf24" filter="url(#glow)">
+    <animateMotion dur="5.5s" repeatCount="indefinite" path="M 780 200 L 780 296 L 94 296 L 94 205"/>
+  </circle>
+</svg>
